@@ -1,14 +1,14 @@
-
 package hotel.service;
 
 import hotel.model.Booking;
 import hotel.model.Guest;
 import hotel.model.Room;
 import hotel.repository.BookingRepository;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-//import java.util.*;
+import java.util.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,10 +36,6 @@ public class BookingService {
             Room room,
             LocalDate checkIn,
             LocalDate checkOut) {
-
-        if (Boolean.getBoolean("test.booking.error")) {
-            throw new RuntimeException("Test booking error");
-        }
 
         logger.info(
                 "Booking request received: room={}, checkIn={}, checkOut={}",
@@ -69,16 +65,22 @@ public class BookingService {
         );
 
         try {
+
+//            boolean testError = true; // Меняй на false, чтобы программа работала нормально
+//            if (testError) {
+//                throw new RuntimeException("Искусственная ошибка для демонстрации!");
+//            }
+
             Booking savedBooking = bookingRepository.save(booking);
 
             logger.info(
                     "Booking created successfully for room {}",
                     room.getNumber()
             );
-//            logger.error("TEST ERROR: rejected operation");
 
             return savedBooking;
         } catch (RuntimeException exception) {
+
             logger.error(
                     "Failed to save booking for room {}",
                     room.getNumber(),
